@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="NexoVagas: encontre oportunidades de tecnologia, pesquise por área e modalidade e publique vagas como empresa.">
+  <title>NexoVagas | Conectando pessoas à tecnologia</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="NexoVagas, voltar ao início">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span>Nexo<span>Vagas</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#vagas" class="nav-link">Explorar vagas</a>
+        <a href="#como-funciona" class="nav-link nav-extra">Como funciona</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button button-ghost" id="login-open" type="button">Área da empresa</button>
+        <button class="button button-primary hidden" id="new-job-open" type="button">+ Publicar vaga</button>
+        <div class="account hidden" id="account-area">
+          <span class="account-avatar" aria-hidden="true">E</span>
+          <span id="account-name"></span>
+          <button class="button button-link" id="logout" type="button">Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="signal-dot"></span> OPORTUNIDADES NO SETOR DE TECNOLOGIA</div>
+          <h1 id="hero-title">Seu talento merece <em>o próximo passo.</em></h1>
+          <p>Explore vagas, encontre empresas e escolha um novo caminho para a sua carreira em tecnologia.</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#vagas">Explorar oportunidades <span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary" href="#como-funciona">Entenda a plataforma <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-caption"><span class="caption-line"></span> Simples para quem procura. Prático para quem contrata.</div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-top"><span>PAINEL DE OPORTUNIDADES</span><span class="visual-live"><i></i> AO VIVO</span></div>
+          <div class="visual-code"><span class="code-comment">// encontre seu lugar no mercado</span><span>const <b>carreira</b> = {</span><span class="code-indent">area: <strong>"tecnologia"</strong>,</span><span class="code-indent">caminhos: [<strong>"dev"</strong>, <strong>"dados"</strong>, <strong>"design"</strong>],</span><span class="code-indent">proximoPasso: <strong>"agora"</strong></span><span>};</span></div>
+          <div class="visual-bottom"><div class="visual-avatars"><span>JS</span><span>UX</span><span>QA</span></div><div>Várias áreas.<br><b>Uma conexão.</b></div><span class="visual-arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Diferenciais da plataforma">
+      <div class="container benefits-grid">
+        <div><span class="benefit-index">01</span><div><strong>Busque do seu jeito</strong><p>Encontre cargos, empresas e tecnologias com facilidade.</p></div></div>
+        <div><span class="benefit-index">02</span><div><strong>Filtre por modalidade</strong><p>Remoto, híbrido ou presencial: você escolhe.</p></div></div>
+        <div><span class="benefit-index">03</span><div><strong>Gestão de vagas</strong><p>Empresas podem publicar, editar e excluir anúncios.</p></div></div>
+      </div>
+    </section>
+
+    <section class="jobs-section" id="vagas" aria-labelledby="jobs-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">ENCONTRE SEU PRÓXIMO DESAFIO</span>
+            <h2 id="jobs-title">Explore as <span>oportunidades.</span></h2>
+            <p>Vagas de empresas cadastradas e prontas para serem descobertas.</p>
+          </div>
+          <div class="results-counter"><span id="resultado-contagem">0</span><small>vagas encontradas</small></div>
+        </div>
+        <div class="filter-panel">
+          <div class="search-field">
+            <span class="magnifier" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="busca">Buscar por cargo, empresa ou tecnologia</label>
+            <input type="search" id="busca" placeholder="Busque por cargo, tecnologia ou empresa..." autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label class="sr-only" for="tipo-filtro">Filtrar por modalidade</label>
+            <select id="tipo-filtro">
+              <option value="">Todas as modalidades</option>
+              <option value="remoto">Remoto</option>
+              <option value="hibrido">Híbrido</option>
+              <option value="presencial">Presencial</option>
+            </select>
+          </div>
+          <button id="limpar-filtros" class="button button-filter" type="button">Limpar filtros</button>
+        </div>
+        <div class="filter-bottom">
+          <label class="own-filter hidden" id="only-mine-wrapper"><input id="only-mine" type="checkbox"> Mostrar apenas minhas vagas</label>
+          <span id="list-summary" aria-live="polite">Carregando vagas...</span>
+        </div>
+        <div class="status-message" id="status-message" role="status"></div>
+        <div class="jobs-grid" id="jobs-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="how-section" id="como-funciona">
+      <div class="container how-layout">
+        <div>
+          <span class="section-kicker">SEM COMPLICAÇÃO</span>
+          <h2>Uma plataforma.<br><span>Duas possibilidades.</span></h2>
+          <p>Você pode consultar as vagas livremente. Empresas cadastradas têm acesso a ferramentas de publicação e gerenciamento.</p>
+        </div>
+        <div class="how-cards">
+          <article><span>↗</span><h3>Para candidatos</h3><p>Pesquise vagas e consulte descrição, requisitos, localização e modalidade, sem precisar entrar.</p></article>
+          <article><span>⌘</span><h3>Para empresas</h3><p>Entre com uma conta de empresa e gerencie suas oportunidades com segurança.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand footer-brand"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span><span>Nexo<span>Vagas</span></span></div>
+      <p>Projeto acadêmico • Tecnologias para Internet II</p>
+      <p>João Lucas Alves Martins Rocha • RA 5169550</p>
+    </div>
+  </footer>
+
+  <dialog id="login-modal" class="modal" aria-labelledby="login-title">
+    <div class="modal-heading">
+      <div class="modal-symbol" aria-hidden="true">&lt;/&gt;</div>
+      <button type="button" class="modal-close" data-close="login-modal" aria-label="Fechar janela">×</button>
+    </div>
+    <span class="section-kicker">ACESSO RESTRITO</span>
+    <h2 id="login-title">Olá, empresa.</h2>
+    <p class="modal-intro">Entre com sua conta para publicar e gerenciar anúncios.</p>
+    <form id="login-form">
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" autocomplete="username" placeholder="contato@empresa.com" required>
+      <label for="login-password">Senha</label>
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button type="submit" class="button button-primary button-full" id="login-submit">Entrar na área da empresa</button>
+    </form>
+    <p class="modal-footnote">Apenas empresas cadastradas podem alterar vagas.</p>
+  </dialog>
+
+  <dialog id="job-modal" class="modal modal-wide" aria-labelledby="job-modal-title">
+    <div class="modal-heading">
+      <div class="modal-symbol" aria-hidden="true">+</div>
+      <button type="button" class="modal-close" data-close="job-modal" aria-label="Fechar janela">×</button>
+    </div>
+    <span class="section-kicker">ÁREA DA EMPRESA</span>
+    <h2 id="job-modal-title">Publicar uma vaga</h2>
+    <p class="modal-intro">Preencha os dados abaixo. Os campos com * são obrigatórios.</p>
+    <form id="job-form" class="job-form">
+      <div class="form-row-full"><label for="job-title">Título da vaga *</label><input id="job-title" maxlength="120" placeholder="Ex.: Desenvolvedor Front-end Júnior" required></div>
+      <div><label for="job-type">Modalidade *</label><select id="job-type" required><option value="remoto">Remoto</option><option value="hibrido">Híbrido</option><option value="presencial">Presencial</option></select></div>
+      <div><label for="job-salary">Salário ou bolsa</label><input id="job-salary" maxlength="100" placeholder="Ex.: R$ 3.000 a R$ 4.000"></div>
+      <div class="form-row-full"><label for="job-tech">Tecnologias *</label><input id="job-tech" maxlength="250" placeholder="Ex.: HTML, CSS, JavaScript" required></div>
+      <div><label for="job-cep">CEP</label><input id="job-cep" inputmode="numeric" maxlength="9" placeholder="38400-000"><small id="cep-feedback" class="field-help" role="status">Ao informar o CEP, tentaremos preencher a cidade e a UF.</small></div>
+      <div><label for="job-city">Cidade</label><input id="job-city" maxlength="100" placeholder="Ex.: Uberlândia"></div>
+      <div><label for="job-state">UF</label><input id="job-state" maxlength="2" placeholder="MG"></div>
+      <div class="form-row-full"><label for="job-description">Descrição da oportunidade</label><textarea id="job-description" maxlength="2000" rows="4" placeholder="Atividades, perfil desejado e informações adicionais..."></textarea></div>
+      <p class="form-error form-row-full" id="job-error" role="alert"></p>
+      <div class="form-actions form-row-full">
+        <button type="button" class="button button-outline" data-close="job-modal">Cancelar</button>
+        <button type="submit" class="button button-primary" id="job-submit">Publicar vaga</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-modal" class="modal modal-wide" aria-labelledby="detail-title">
+    <div class="modal-heading"><span class="section-kicker">DETALHES DA OPORTUNIDADE</span><button type="button" class="modal-close" data-close="detail-modal" aria-label="Fechar janela">×</button></div>
+    <h2 id="detail-title"></h2>
+    <p id="detail-company" class="modal-intro"></p>
+    <div id="detail-meta" class="detail-meta"></div>
+    <h3 class="detail-label">Tecnologias</h3>
+    <div class="tag-list" id="detail-tech"></div>
+    <h3 class="detail-label">Sobre a oportunidade</h3>
+    <p class="detail-description" id="detail-description"></p>
+    <div class="form-actions detail-actions"><button type="button" class="button button-outline" data-close="detail-modal">Voltar para as vagas</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
